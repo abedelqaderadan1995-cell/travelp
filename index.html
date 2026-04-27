@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מסביב לעולם ב-80 יום 🌍</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Heebo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1b3e;
+  --deep: #060d1f;
+  --teal: #0b8a8a;
+  --gold: #d4a017;
+  --amber: #f59e0b;
+  --coral: #e85d5d;
+  --green: #059669;
+  --purple: #7c3aed;
+  --cream: #fff8ec;
+  --white: #ffffff;
+  --budget: 50000;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--deep);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── STARFIELD ── */
+#stars {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse at 20% 50%, #0d2a4a 0%, #060d1f 60%);
+  overflow: hidden;
+}
+.star {
+  position: absolute; border-radius: 50%; background: white;
+  animation: twinkle var(--d, 3s) ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity: var(--a, 0.4); transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+
+/* ── LAYOUT ── */
+.app { position: relative; z-index: 1; min-height: 100vh; }
+
+/* ── HEADER ── */
+header {
+  text-align: center;
+  padding: 2rem 1rem 1.5rem;
+  border-bottom: 1px solid rgba(212,160,23,.2);
+  position: relative;
+}
+.globe-icon { font-size: 3.5rem; animation: spin 20s linear infinite; display: inline-block; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, #d4a017, #f59e0b, #fff8ec);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  line-height: 1.1; margin: 0.3rem 0;
+}
+header p { color: #a0b4cc; font-size: 0.95rem; font-weight: 300; }
+
+/* ── BUDGET BAR ── */
+.budget-section {
+  padding: 1rem 1.5rem;
+  background: rgba(13,27,62,.7);
+  border-bottom: 1px solid rgba(212,160,23,.15);
+  position: sticky; top: 0; z-index: 100;
+  backdrop-filter: blur(12px);
+}
+.budget-row {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: space-between;
+}
+.budget-label { font-size: 0.85rem; color: #a0b4cc; white-space: nowrap; }
+.budget-nums {
+  display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;
+}
+.budget-num { text-align: center; }
+.budget-num .val {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700;
+}
+.budget-num .lbl { font-size: 0.7rem; color: #a0b4cc; }
+.budget-num.total .val { color: var(--gold); }
+.budget-num.spent .val { color: var(--coral); }
+.budget-num.remain .val { color: var(--green); }
+.budget-bar-wrap { flex: 1; min-width: 200px; }
+.budget-bar-bg {
+  background: rgba(255,255,255,.1); border-radius: 20px; height: 10px; overflow: hidden;
+}
+.budget-bar-fill {
+  height: 100%; border-radius: 20px; transition: width 0.5s ease, background 0.3s;
+  background: linear-gradient(90deg, var(--green), var(--teal));
+}
+.budget-bar-fill.warn { background: linear-gradient(90deg, var(--gold), var(--amber)); }
+.budget-bar-fill.over { background: linear-gradient(90deg, var(--coral), #ff0000); }
+.continent-count {
+  font-size: 0.8rem; color: #a0b4cc;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.continent-badge {
+  background: var(--teal); color: white; border-radius: 99px;
+  padding: 0.15rem 0.5rem; font-size: 0.75rem; font-weight: 600;
+}
+
+/* ── REQUIREMENTS BOX ── */
+.requirements {
+  margin: 1rem 1.5rem;
+  background: rgba(11,138,138,.1);
+  border: 1px solid rgba(11,138,138,.3);
+  border-radius: 12px; padding: 1rem 1.25rem;
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start;
+}
+.req-title { font-weight: 700; color: var(--teal); font-size: 0.9rem; flex-basis: 100%; }
+.req-item {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-size: 0.82rem; color: #c0d0e0;
+}
+.req-check { font-size: 1rem; }
+
+/* ── STOPS GRID ── */
+.stops-section { padding: 1rem 1.5rem 2rem; }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; color: var(--gold);
+  margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
+}
+.stops-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.2rem;
+}
+
+/* ── STOP CARD ── */
+.stop-card {
+  background: rgba(13,27,62,.8);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 16px; overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.stop-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,.4);
+}
+.stop-card-header {
+  padding: 0.9rem 1rem;
+  display: flex; align-items: center; gap: 0.75rem;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.stop-num {
+  width: 2rem; height: 2rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+  font-family: 'Playfair Display', serif;
+}
+.stop-card-title {
+  flex: 1; font-weight: 600; font-size: 1rem; color: var(--white);
+}
+.stop-continent-tag {
+  font-size: 0.7rem; padding: 0.2rem 0.55rem; border-radius: 99px;
+  font-weight: 600; white-space: nowrap;
+}
+.stop-card-body { padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.65rem; }
+
+/* ── FORM FIELDS ── */
+.field-row { display: flex; gap: 0.6rem; align-items: flex-end; flex-wrap: wrap; }
+.field-group { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 120px; }
+.field-group label { font-size: 0.72rem; color: #8899aa; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+.field-group input, .field-group select {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px; padding: 0.5rem 0.65rem;
+  color: var(--white); font-size: 0.88rem; font-family: 'Heebo', sans-serif;
+  transition: border-color 0.2s, background 0.2s;
+  direction: rtl;
+}
+.field-group input:focus, .field-group select:focus {
+  outline: none; border-color: var(--teal); background: rgba(11,138,138,.12);
+}
+.field-group input::placeholder { color: #556677; }
+.field-group select option { background: #0d1b3e; color: white; }
+
+/* ── COST BREAKDOWN ── */
+.costs-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+}
+.cost-item {
+  background: rgba(255,255,255,.04);
+  border-radius: 8px; padding: 0.5rem 0.65rem;
+  display: flex; flex-direction: column; gap: 0.2rem;
+}
+.cost-item label { font-size: 0.68rem; color: #8899aa; font-weight: 600; text-transform: uppercase; display: flex; align-items: center; gap: 0.3rem; }
+.cost-item input {
+  background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,.15);
+  border-radius: 0; padding: 0.2rem 0;
+  color: var(--white); font-size: 0.9rem; font-family: 'Heebo', sans-serif;
+  width: 100%; direction: rtl;
+}
+.cost-item input:focus { outline: none; border-bottom-color: var(--teal); }
+.cost-item input::placeholder { color: #445566; }
+
+/* ── STOP TOTAL ── */
+.stop-total {
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(212,160,23,.1); border: 1px solid rgba(212,160,23,.2);
+  border-radius: 8px; padding: 0.5rem 0.75rem;
+}
+.stop-total-label { font-size: 0.8rem; color: #c0b080; }
+.stop-total-val {
+  font-family: 'Playfair Display', serif; font-size: 1.1rem;
+  color: var(--gold); font-weight: 700;
+}
+
+/* ── TRANSPORT PICKER ── */
+.transport-picker { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.transport-btn {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 99px; padding: 0.3rem 0.7rem;
+  font-size: 0.78rem; color: #c0d0e0; cursor: pointer;
+  transition: all 0.2s; font-family: 'Heebo', sans-serif;
+}
+.transport-btn.active {
+  background: var(--teal); border-color: var(--teal); color: white; font-weight: 600;
+}
+.transport-btn:hover { border-color: var(--teal); }
+
+/* ── ATTRACTION TAGS ── */
+.attraction-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.attr-tag {
+  background: rgba(212,160,23,.15); border: 1px solid rgba(212,160,23,.25);
+  border-radius: 99px; padding: 0.22rem 0.6rem;
+  font-size: 0.75rem; color: var(--gold); display: flex; align-items: center; gap: 0.3rem;
+}
+.attr-tag button {
+  background: none; border: none; cursor: pointer; color: rgba(212,160,23,.6);
+  font-size: 0.75rem; padding: 0; line-height: 1;
+}
+.attr-tag button:hover { color: var(--coral); }
+.attr-input-row { display: flex; gap: 0.5rem; margin-top: 0.3rem; }
+.attr-input-row input {
+  flex: 1; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px; padding: 0.35rem 0.6rem; color: white; font-size: 0.82rem; font-family: 'Heebo', sans-serif;
+  direction: rtl;
+}
+.attr-input-row input:focus { outline: none; border-color: var(--gold); }
+.attr-add-btn {
+  background: var(--gold); border: none; border-radius: 8px; padding: 0.35rem 0.75rem;
+  color: var(--navy); font-weight: 700; cursor: pointer; font-size: 0.82rem; font-family: 'Heebo', sans-serif;
+  transition: background 0.2s;
+}
+.attr-add-btn:hover { background: var(--amber); }
+
+/* ── ADD/REMOVE STOP ── */
+.add-stop-btn {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  width: 100%; padding: 1rem;
+  background: rgba(11,138,138,.1); border: 2px dashed rgba(11,138,138,.3);
+  border-radius: 16px; color: var(--teal); cursor: pointer;
+  font-family: 'Heebo', sans-serif; font-size: 0.9rem; font-weight: 600;
+  transition: all 0.2s;
+}
+.add-stop-btn:hover { background: rgba(11,138,138,.2); border-color: var(--teal); }
+.remove-btn {
+  background: rgba(232,93,93,.15); border: 1px solid rgba(232,93,93,.2);
+  border-radius: 8px; padding: 0.25rem 0.6rem;
+  color: var(--coral); cursor: pointer; font-size: 0.75rem;
+  font-family: 'Heebo', sans-serif; transition: all 0.2s; margin-right: auto;
+}
+.remove-btn:hover { background: rgba(232,93,93,.3); }
+
+/* ── SUMMARY PANEL ── */
+.summary-section {
+  margin: 0 1.5rem 2rem;
+  background: rgba(13,27,62,.9);
+  border: 1px solid rgba(212,160,23,.25);
+  border-radius: 20px; overflow: hidden;
+}
+.summary-header {
+  background: linear-gradient(135deg, rgba(212,160,23,.2), rgba(11,138,138,.2));
+  padding: 1.2rem 1.5rem; border-bottom: 1px solid rgba(212,160,23,.2);
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.summary-header h2 {
+  font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold);
+}
+.summary-body { padding: 1.5rem; }
+.summary-route {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 1.5rem;
+}
+.route-stop {
+  background: rgba(11,138,138,.2); border: 1px solid rgba(11,138,138,.3);
+  border-radius: 8px; padding: 0.3rem 0.7rem; font-size: 0.82rem; color: #a0d0d0;
+  display: flex; align-items: center; gap: 0.3rem;
+}
+.route-arrow { color: var(--gold); font-size: 0.9rem; }
+.summary-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.stat-card {
+  background: rgba(255,255,255,.05); border-radius: 12px;
+  padding: 0.9rem 1rem; text-align: center;
+  border: 1px solid rgba(255,255,255,.08);
+}
+.stat-card .icon { font-size: 1.5rem; margin-bottom: 0.3rem; }
+.stat-card .value {
+  font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700;
+  color: var(--gold);
+}
+.stat-card .label { font-size: 0.75rem; color: #8899aa; margin-top: 0.15rem; }
+.cost-breakdown {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem;
+}
+.breakdown-item {
+  display: flex; flex-direction: column; gap: 0.25rem;
+}
+.breakdown-label { font-size: 0.75rem; color: #8899aa; }
+.breakdown-bar-wrap { background: rgba(255,255,255,.08); border-radius: 99px; height: 6px; overflow: hidden; }
+.breakdown-bar { height: 100%; border-radius: 99px; transition: width 0.5s; }
+.breakdown-val { font-size: 0.85rem; font-weight: 600; color: var(--white); }
+
+/* ── PRINT SECTION ── */
+.print-section {
+  margin: 0 1.5rem 3rem;
+  display: flex; gap: 1rem; flex-wrap: wrap;
+}
+.print-btn {
+  flex: 1; min-width: 180px; padding: 1rem 1.5rem;
+  border-radius: 12px; border: none; cursor: pointer;
+  font-family: 'Heebo', sans-serif; font-weight: 700; font-size: 0.95rem;
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  transition: all 0.2s;
+}
+.print-btn.primary {
+  background: linear-gradient(135deg, var(--gold), var(--amber));
+  color: var(--navy);
+}
+.print-btn.primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(212,160,23,.4); }
+.print-btn.secondary {
+  background: rgba(11,138,138,.2); border: 1px solid rgba(11,138,138,.4);
+  color: var(--teal);
+}
+.print-btn.secondary:hover { background: rgba(11,138,138,.35); }
+
+/* ── VALIDATION BADGES ── */
+.validation-box {
+  margin: 0.5rem 1.5rem 1rem;
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+}
+.val-badge {
+  display: flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.75rem;
+  border-radius: 99px; font-size: 0.78rem; font-weight: 600;
+  border: 1px solid;
+}
+.val-badge.ok { background: rgba(5,150,105,.15); border-color: rgba(5,150,105,.3); color: #6ee7b7; }
+.val-badge.fail { background: rgba(232,93,93,.15); border-color: rgba(232,93,93,.3); color: #fca5a5; }
+.val-badge.warn { background: rgba(245,158,11,.15); border-color: rgba(245,158,11,.3); color: #fcd34d; }
+
+/* ── CONTINENT COLORS ── */
+.c-eu { background: #1B4F8A; border-color: #1B4F8A; }
+.c-as { background: #0B6E4F; border-color: #0B6E4F; }
+.c-af { background: #8B4513; border-color: #8B4513; }
+.c-na { background: #5B21B6; border-color: #5B21B6; }
+.c-sa { background: #7c3aed; border-color: #7c3aed; }
+.c-oc { background: #0b8a8a; border-color: #0b8a8a; }
+.c-an { background: #3b82f6; border-color: #3b82f6; }
+.c-eu-t { color: white; background: rgba(27,79,138,.2); border-color: rgba(27,79,138,.5); }
+.c-as-t { color: #6ee7b7; background: rgba(11,110,79,.2); border-color: rgba(11,110,79,.5); }
+.c-af-t { color: #fbbf24; background: rgba(139,69,19,.2); border-color: rgba(139,69,19,.5); }
+.c-na-t { color: #c4b5fd; background: rgba(91,33,182,.2); border-color: rgba(91,33,182,.5); }
+.c-sa-t { color: #ddd6fe; background: rgba(124,58,237,.2); border-color: rgba(124,58,237,.5); }
+.c-oc-t { color: #99f6e4; background: rgba(11,138,138,.2); border-color: rgba(11,138,138,.5); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .stops-grid { grid-template-columns: 1fr; }
+  .costs-grid { grid-template-columns: 1fr; }
+}
+
+/* ── PRINT ── */
+@media print {
+  body { background: white !important; color: black !important; }
+  #stars, .budget-section, .add-stop-btn, .remove-btn, .print-section,
+  .attr-input-row, .attr-tag button { display: none !important; }
+  .stop-card { break-inside: avoid; border: 1px solid #ccc !important; background: white !important; }
+  .field-group input, .field-group select { background: #f5f5f5 !important; color: black !important; border-color: #ccc !important; }
+}
+
+.section-divider { height: 1px; background: rgba(255,255,255,.07); margin: 0 1.5rem 1.5rem; }
+.field-group select { cursor: pointer; }
+.notes-field {
+  width: 100%; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px; padding: 0.5rem 0.65rem; color: white; font-family: 'Heebo', sans-serif;
+  font-size: 0.82rem; resize: vertical; min-height: 60px; direction: rtl;
+}
+.notes-field:focus { outline: none; border-color: var(--teal); }
+.notes-field::placeholder { color: #445566; }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="globe-icon">🌍</div>
+    <h1>מסביב לעולם ב-80 יום</h1>
+    <p>מתכנן המסע הדיגיטלי | תקציב: $50,000 | לפחות 5 יבשות</p>
+  </header>
+
+  <!-- BUDGET BAR -->
+  <div class="budget-section">
+    <div class="budget-row">
+      <div class="budget-nums">
+        <div class="budget-num total">
+          <div class="val">$50,000</div>
+          <div class="lbl">תקציב כולל</div>
+        </div>
+        <div class="budget-num spent">
+          <div class="val" id="spent-val">$0</div>
+          <div class="lbl">הוצאו</div>
+        </div>
+        <div class="budget-num remain">
+          <div class="val" id="remain-val">$50,000</div>
+          <div class="lbl">נותר</div>
+        </div>
+      </div>
+      <div class="budget-bar-wrap">
+        <div class="budget-bar-bg">
+          <div class="budget-bar-fill" id="budget-bar" style="width:0%"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:0.3rem">
+          <span style="font-size:.7rem;color:#8899aa">0%</span>
+          <span id="pct-label" style="font-size:.7rem;color:#8899aa">0%</span>
+          <span style="font-size:.7rem;color:#8899aa">100%</span>
+        </div>
+      </div>
+      <div class="continent-count">
+        יבשות:
+        <span class="continent-badge" id="cont-count">0 / 5</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- REQUIREMENTS -->
+  <div class="requirements">
+    <div class="req-title">📋 דרישות המשימה</div>
+    <div class="req-item"><span class="req-check" id="req-budget">⬜</span> תקציב עד $50,000</div>
+    <div class="req-item"><span class="req-check" id="req-conts">⬜</span> לפחות 5 יבשות</div>
+    <div class="req-item"><span class="req-check" id="req-hotel">⬜</span> עלות לינה בכל תחנה</div>
+    <div class="req-item"><span class="req-check" id="req-attr">⬜</span> אטרקציה אחת לפחות</div>
+    <div class="req-item"><span class="req-check" id="req-trans">⬜</span> כלי תחבורה מגוונים (לפחות 3)</div>
+    <div class="req-item"><span class="req-check" id="req-stops">⬜</span> לפחות 5 תחנות</div>
+  </div>
+
+  <!-- VALIDATION -->
+  <div class="validation-box" id="validation-box"></div>
+
+  <!-- STOPS -->
+  <div class="stops-section">
+    <div class="section-title">✈️ תחנות המסע</div>
+    <div class="stops-grid" id="stops-grid"></div>
+    <button class="add-stop-btn" onclick="addStop()">
+      ＋ הוסף תחנה למסע
+    </button>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- SUMMARY -->
+  <div class="summary-section">
+    <div class="summary-header">
+      <span style="font-size:1.5rem">🗺️</span>
+      <h2>סיכום המסע</h2>
+    </div>
+    <div class="summary-body">
+      <div id="summary-route" class="summary-route"></div>
+      <div class="summary-stats" id="summary-stats"></div>
+      <div style="margin-bottom:1rem">
+        <div style="font-size:.85rem;color:#8899aa;margin-bottom:.75rem;font-weight:600">פירוט הוצאות לפי קטגוריה</div>
+        <div class="cost-breakdown" id="cost-breakdown"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINT BUTTONS -->
+  <div class="print-section">
+    <button class="print-btn primary" onclick="window.print()">
+      🖨️ הדפס את תכנית המסע
+    </button>
+    <button class="print-btn secondary" onclick="exportText()">
+      📋 העתק לטקסט (לThinglink / Genially)
+    </button>
+  </div>
+
+</div>
+
+<script>
+// ── STARS ──
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const sz = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    width:${sz}px;height:${sz}px;
+    left:${Math.random()*100}%;top:${Math.random()*100}%;
+    --a:${Math.random()*.6+.1};--d:${(Math.random()*4+2).toFixed(1)}s;
+    animation-delay:${(Math.random()*5).toFixed(1)}s;
+  `;
+  starsEl.appendChild(s);
+}
+
+// ── DATA ──
+const CONTINENTS = {
+  eu: { label: 'אירופה 🇪🇺', cls: 'c-eu', tcls: 'c-eu-t' },
+  as: { label: 'אסיה 🌏', cls: 'c-as', tcls: 'c-as-t' },
+  af: { label: 'אפריקה 🌍', cls: 'c-af', tcls: 'c-af-t' },
+  na: { label: 'צפון אמריקה 🌎', cls: 'c-na', tcls: 'c-na-t' },
+  sa: { label: 'דרום אמריקה 🌎', cls: 'c-sa', tcls: 'c-sa-t' },
+  oc: { label: 'אוקיאניה 🌊', cls: 'c-oc', tcls: 'c-oc-t' },
+};
+const TRANSPORT = ['✈️ טיסה','🚂 רכבת','🚌 אוטובוס','🛳️ אנייה','🚗 מכונית','🛺 טוק-טוק','🚲 אופניים','🐘 פיל'];
+const CARD_COLORS = ['#1B4F8A','#0B6E4F','#8B4513','#5B21B6','#7c3aed','#0b8a8a','#B45309','#9D174D'];
+
+let stops = [];
+let stopCount = 0;
+
+function addStop(data = null) {
+  stopCount++;
+  const id = Date.now();
+  const colorIdx = (stops.length) % CARD_COLORS.length;
+  const stop = {
+    id, num: stops.length + 1, color: CARD_COLORS[colorIdx],
+    city: '', country: '', continent: '',
+    days: '', hotel: '', food: '', transport_cost: '', attractions_cost: '',
+    transport: [],
+    attractions: [],
+    notes: ''
+  };
+  if (data) Object.assign(stop, data);
+  stops.push(stop);
+  renderStop(stop);
+  updateAll();
+}
+
+function removeStop(id) {
+  stops = stops.filter(s => s.id !== id);
+  stops.forEach((s, i) => s.num = i + 1);
+  document.getElementById('stop-' + id).remove();
+  updateAll();
+}
+
+function renderStop(stop) {
+  const grid = document.getElementById('stops-grid');
+  const contOptions = Object.entries(CONTINENTS)
+    .map(([k,v]) => `<option value="${k}" ${stop.continent===k?'selected':''}>${v.label}</option>`)
+    .join('');
+
+  const transHtml = TRANSPORT.map(t =>
+    `<button class="transport-btn ${stop.transport.includes(t)?'active':''}"
+      onclick="toggleTransport(${stop.id},'${t}')" type="button">${t}</button>`
+  ).join('');
+
+  const attrHtml = stop.attractions.map((a,i) =>
+    `<span class="attr-tag">${a}<button onclick="removeAttr(${stop.id},${i})">✕</button></span>`
+  ).join('');
+
+  const card = document.createElement('div');
+  card.className = 'stop-card';
+  card.id = 'stop-' + stop.id;
+  card.innerHTML = `
+    <div class="stop-card-header">
+      <div class="stop-num" style="background:${stop.color}">${stop.num}</div>
+      <div class="stop-card-title">
+        ${stop.city || `תחנה ${stop.num}`}${stop.country ? ' – ' + stop.country : ''}
+      </div>
+      ${stop.continent ? `<span class="stop-continent-tag ${CONTINENTS[stop.continent]?.tcls||''}">${CONTINENTS[stop.continent]?.label||''}</span>` : ''}
+    </div>
+    <div class="stop-card-body">
+
+      <div class="field-row">
+        <div class="field-group">
+          <label>🏙️ עיר</label>
+          <input type="text" placeholder="למשל: טוקיו" value="${stop.city}"
+            oninput="updateField(${stop.id},'city',this.value)">
+        </div>
+        <div class="field-group">
+          <label>🌐 מדינה</label>
+          <input type="text" placeholder="יפן" value="${stop.country}"
+            oninput="updateField(${stop.id},'country',this.value)">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label>🗺️ יבשת</label>
+          <select onchange="updateField(${stop.id},'continent',this.value)">
+            <option value="">בחר יבשת...</option>
+            ${contOptions}
+          </select>
+        </div>
+        <div class="field-group" style="max-width:100px">
+          <label>📅 ימים</label>
+          <input type="number" min="1" max="30" placeholder="3" value="${stop.days||''}"
+            oninput="updateField(${stop.id},'days',this.value)">
+        </div>
+      </div>
+
+      <div style="font-size:.72rem;color:#8899aa;font-weight:600;text-transform:uppercase;letter-spacing:.03em">💰 עלויות (בדולרים $)</div>
+      <div class="costs-grid">
+        <div class="cost-item">
+          <label>🏨 לינה</label>
+          <input type="number" min="0" placeholder="800" value="${stop.hotel||''}"
+            oninput="updateField(${stop.id},'hotel',this.value)">
+        </div>
+        <div class="cost-item">
+          <label>🍽️ אוכל</label>
+          <input type="number" min="0" placeholder="300" value="${stop.food||''}"
+            oninput="updateField(${stop.id},'food',this.value)">
+        </div>
+        <div class="cost-item">
+          <label>✈️ תחבורה</label>
+          <input type="number" min="0" placeholder="500" value="${stop.transport_cost||''}"
+            oninput="updateField(${stop.id},'transport_cost',this.value)">
+        </div>
+        <div class="cost-item">
+          <label>🎟️ אטרקציות</label>
+          <input type="number" min="0" placeholder="200" value="${stop.attractions_cost||''}"
+            oninput="updateField(${stop.id},'attractions_cost',this.value)">
+        </div>
+      </div>
+
+      <div class="stop-total">
+        <span class="stop-total-label">סה"כ תחנה זו:</span>
+        <span class="stop-total-val" id="total-${stop.id}">$0</span>
+      </div>
+
+      <div>
+        <div style="font-size:.72rem;color:#8899aa;font-weight:600;text-transform:uppercase;letter-spacing:.03em;margin-bottom:.4rem">🚗 אמצעי תחבורה</div>
+        <div class="transport-picker" id="tp-${stop.id}">${transHtml}</div>
+      </div>
+
+      <div>
+        <div style="font-size:.72rem;color:#8899aa;font-weight:600;text-transform:uppercase;letter-spacing:.03em;margin-bottom:.4rem">🎯 אטרקציות לביקור</div>
+        <div class="attraction-tags" id="attrs-${stop.id}">${attrHtml}</div>
+        <div class="attr-input-row">
+          <input type="text" placeholder="הוסף אטרקציה..." id="attr-input-${stop.id}"
+            onkeydown="if(event.key==='Enter')addAttr(${stop.id})">
+          <button class="attr-add-btn" onclick="addAttr(${stop.id})">＋ הוסף</button>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:.72rem;color:#8899aa;font-weight:600;text-transform:uppercase;letter-spacing:.03em;margin-bottom:.4rem">📝 הערות</div>
+        <textarea class="notes-field" placeholder="מידע נוסף על התחנה, טיפים, מה לא לפספס..."
+          oninput="updateField(${stop.id},'notes',this.value)">${stop.notes||''}</textarea>
+      </div>
+
+      <button class="remove-btn" onclick="removeStop(${stop.id})">🗑️ הסר תחנה</button>
+    </div>
+  `;
+  grid.appendChild(card);
+}
+
+function updateField(id, field, value) {
+  const stop = stops.find(s => s.id === id);
+  if (!stop) return;
+  stop[field] = value;
+  // refresh header
+  const card = document.getElementById('stop-' + id);
+  if (card) {
+    const titleEl = card.querySelector('.stop-card-title');
+    if (titleEl) {
+      titleEl.textContent = (stop.city || `תחנה ${stop.num}`) + (stop.country ? ' – ' + stop.country : '');
+    }
+    // continent tag
+    let tagEl = card.querySelector('.stop-continent-tag');
+    const hdr = card.querySelector('.stop-card-header');
+    if (field === 'continent' && hdr) {
+      if (tagEl) tagEl.remove();
+      if (value && CONTINENTS[value]) {
+        const span = document.createElement('span');
+        span.className = `stop-continent-tag ${CONTINENTS[value].tcls}`;
+        span.textContent = CONTINENTS[value].label;
+        hdr.appendChild(span);
+      }
+    }
+  }
+  updateStopTotal(id);
+  updateAll();
+}
+
+function updateStopTotal(id) {
+  const stop = stops.find(s => s.id === id);
+  if (!stop) return;
+  const total = (+stop.hotel||0) + (+stop.food||0) + (+stop.transport_cost||0) + (+stop.attractions_cost||0);
+  const el = document.getElementById('total-' + id);
+  if (el) el.textContent = '$' + total.toLocaleString();
+}
+
+function toggleTransport(id, t) {
+  const stop = stops.find(s => s.id === id);
+  if (!stop) return;
+  if (stop.transport.includes(t)) stop.transport = stop.transport.filter(x => x !== t);
+  else stop.transport.push(t);
+  // refresh transport picker
+  const tp = document.getElementById('tp-' + id);
+  if (tp) {
+    tp.querySelectorAll('.transport-btn').forEach(btn => {
+      btn.classList.toggle('active', stop.transport.includes(btn.textContent));
+    });
+  }
+  updateAll();
+}
+
+function addAttr(id) {
+  const stop = stops.find(s => s.id === id);
+  const input = document.getElementById('attr-input-' + id);
+  if (!stop || !input || !input.value.trim()) return;
+  stop.attractions.push(input.value.trim());
+  input.value = '';
+  const container = document.getElementById('attrs-' + id);
+  const i = stop.attractions.length - 1;
+  const span = document.createElement('span');
+  span.className = 'attr-tag';
+  span.innerHTML = stop.attractions[i] + `<button onclick="removeAttr(${id},${i})">✕</button>`;
+  container.appendChild(span);
+  updateAll();
+}
+
+function removeAttr(id, idx) {
+  const stop = stops.find(s => s.id === id);
+  if (!stop) return;
+  stop.attractions.splice(idx, 1);
+  // re-render attrs
+  const container = document.getElementById('attrs-' + id);
+  if (container) {
+    container.innerHTML = stop.attractions.map((a,i) =>
+      `<span class="attr-tag">${a}<button onclick="removeAttr(${id},${i})">✕</button></span>`
+    ).join('');
+  }
+}
+
+// ── UPDATE ALL ──
+function updateAll() {
+  const totalBudget = 50000;
+  let spent = 0, totalDays = 0;
+  let hotels=0, food=0, transport=0, attractions=0;
+  const continents = new Set();
+  const allTransport = new Set();
+
+  stops.forEach(s => {
+    const h = +s.hotel||0, f = +s.food||0, tr = +s.transport_cost||0, a = +s.attractions_cost||0;
+    spent += h + f + tr + a;
+    totalDays += +s.days || 0;
+    hotels += h; food += f; transport += tr; attractions += a;
+    if (s.continent) continents.add(s.continent);
+    s.transport.forEach(t => allTransport.add(t));
+    updateStopTotal(s.id);
+  });
+
+  const remain = totalBudget - spent;
+  const pct = Math.min((spent / totalBudget) * 100, 100);
+
+  // Budget bar
+  document.getElementById('spent-val').textContent = '$' + spent.toLocaleString();
+  document.getElementById('remain-val').textContent = '$' + Math.max(remain,0).toLocaleString();
+  const bar = document.getElementById('budget-bar');
+  bar.style.width = pct + '%';
+  bar.className = 'budget-bar-fill' + (pct>100?' over':pct>80?' warn':'');
+  document.getElementById('pct-label').textContent = Math.round(pct) + '%';
+
+  // Continent count
+  document.getElementById('cont-count').textContent = continents.size + ' / 5';
+
+  // Requirements
+  const setReq = (id, ok) => { document.getElementById(id).textContent = ok ? '✅' : '⬜'; };
+  setReq('req-budget', spent <= totalBudget);
+  setReq('req-conts', continents.size >= 5);
+  setReq('req-hotel', stops.every(s => s.hotel));
+  setReq('req-attr', stops.every(s => s.attractions.length > 0));
+  setReq('req-trans', allTransport.size >= 3);
+  setReq('req-stops', stops.length >= 5);
+
+  // Validation badges
+  const vbox = document.getElementById('validation-box');
+  const badges = [];
+  if (spent > totalBudget) badges.push(['fail', '⚠️ חרגת מהתקציב ב-$' + (spent-totalBudget).toLocaleString()]);
+  else if (remain < 2000) badges.push(['warn', '⚡ נותר מעט תקציב: $' + remain.toLocaleString()]);
+  else badges.push(['ok', '✅ תקציב תקין']);
+
+  if (continents.size >= 5) badges.push(['ok', `✅ ${continents.size} יבשות`]);
+  else badges.push(['fail', `⬜ ${continents.size}/5 יבשות`]);
+
+  if (allTransport.size >= 3) badges.push(['ok', `✅ ${allTransport.size} אמצעי תחבורה`]);
+  else badges.push(['warn', `${allTransport.size}/3 אמצעי תחבורה`]);
+
+  if (stops.length >= 5) badges.push(['ok', `✅ ${stops.length} תחנות`]);
+
+  vbox.innerHTML = badges.map(([cls, txt]) =>
+    `<span class="val-badge ${cls}">${txt}</span>`
+  ).join('');
+
+  // Summary route
+  const routeEl = document.getElementById('summary-route');
+  routeEl.innerHTML = stops.map((s, i) =>
+    `<span class="route-stop">${s.num}. ${s.city || '?'}</span>${i < stops.length-1 ? '<span class="route-arrow">→</span>' : ''}`
+  ).join('') || '<span style="color:#556677;font-size:.9rem">הוסף תחנות כדי לראות את המסלול...</span>';
+
+  // Summary stats
+  const statsEl = document.getElementById('summary-stats');
+  statsEl.innerHTML = [
+    { icon: '📍', value: stops.length, label: 'תחנות' },
+    { icon: '🌍', value: continents.size, label: 'יבשות' },
+    { icon: '📅', value: totalDays || '?', label: 'ימי מסע' },
+    { icon: '💰', value: '$' + spent.toLocaleString(), label: 'הוצאה כוללת' },
+    { icon: '🚗', value: allTransport.size, label: 'אמצעי תחבורה' },
+  ].map(s =>
+    `<div class="stat-card"><div class="icon">${s.icon}</div><div class="value">${s.value}</div><div class="label">${s.label}</div></div>`
+  ).join('');
+
+  // Cost breakdown
+  const brkEl = document.getElementById('cost-breakdown');
+  const cats = [
+    { label: '🏨 לינה', val: hotels, color: '#1B4F8A' },
+    { label: '🍽️ אוכל', val: food, color: '#0B6E4F' },
+    { label: '✈️ תחבורה', val: transport, color: '#5B21B6' },
+    { label: '🎟️ אטרקציות', val: attractions, color: '#8B4513' },
+  ];
+  brkEl.innerHTML = cats.map(c => {
+    const pct = spent ? Math.round((c.val/spent)*100) : 0;
+    return `
+      <div class="breakdown-item">
+        <div class="breakdown-label">${c.label}</div>
+        <div class="breakdown-bar-wrap">
+          <div class="breakdown-bar" style="width:${pct}%;background:${c.color}"></div>
+        </div>
+        <div class="breakdown-val">$${c.val.toLocaleString()} <span style="font-size:.7rem;color:#8899aa">(${pct}%)</span></div>
+      </div>`;
+  }).join('');
+}
+
+function exportText() {
+  if (stops.length === 0) { alert('הוסיפו קודם תחנות למסע!'); return; }
+  let txt = '🌍 תכנית המסע – מסביב לעולם ב-80 יום\n';
+  txt += '=' .repeat(40) + '\n\n';
+  let total = 0;
+  stops.forEach(s => {
+    const stopTotal = (+s.hotel||0) + (+s.food||0) + (+s.transport_cost||0) + (+s.attractions_cost||0);
+    total += stopTotal;
+    txt += `📍 תחנה ${s.num}: ${s.city}${s.country ? ', ' + s.country : ''}`;
+    if (s.continent && CONTINENTS[s.continent]) txt += ` | ${CONTINENTS[s.continent].label}`;
+    txt += '\n';
+    if (s.days) txt += `   📅 משך: ${s.days} ימים\n`;
+    txt += `   💰 עלויות:\n`;
+    if (s.hotel) txt += `      🏨 לינה: $${s.hotel}\n`;
+    if (s.food) txt += `      🍽️ אוכל: $${s.food}\n`;
+    if (s.transport_cost) txt += `      ✈️ תחבורה: $${s.transport_cost}\n`;
+    if (s.attractions_cost) txt += `      🎟️ אטרקציות: $${s.attractions_cost}\n`;
+    txt += `      📊 סה"כ: $${stopTotal.toLocaleString()}\n`;
+    if (s.transport.length) txt += `   🚗 אמצעי תחבורה: ${s.transport.join(', ')}\n`;
+    if (s.attractions.length) txt += `   🎯 אטרקציות: ${s.attractions.join(', ')}\n`;
+    if (s.notes) txt += `   📝 הערות: ${s.notes}\n`;
+    txt += '\n';
+  });
+  txt += '=' .repeat(40) + '\n';
+  txt += `💰 סה"כ הוצאה: $${total.toLocaleString()} / $50,000\n`;
+  navigator.clipboard.writeText(txt).then(() => {
+    alert('✅ הועתק! עכשיו אפשר להדביק ב-Genially / Thinglink');
+  }).catch(() => {
+    const w = window.open();
+    w.document.write('<pre>' + txt + '</pre>');
+  });
+}
+
+// ── INIT with 2 example stops ──
+addStop({ city: 'לונדון', country: 'בריטניה', continent: 'eu', days: '3',
+  hotel: '1200', food: '400', transport_cost: '2000', attractions_cost: '300',
+  transport: ['✈️ טיסה','🚂 רכבת'], attractions: ['בפארק היד','ביג בן','מוזיאון בריטי'] });
+addStop({ city: '', country: '', continent: '', days: '',
+  hotel: '', food: '', transport_cost: '', attractions_cost: '' });
+</script>
+</body>
+</html>
